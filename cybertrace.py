@@ -197,7 +197,7 @@ def render(incs, n_ev, n_files):
          'h1{margin-bottom:0}.m{color:#58697c;margin-top:4px}table{border-collapse:collapse;width:100%}'
          'td,th{border:1px solid #d3dce6;padding:6px 10px;text-align:left}'
          '.b{display:inline-block;padding:1px 10px;border-radius:99px;color:#fff;font-size:.85rem}'
-         '.critical{background:#b01030}.high{background:#c25a00}.medium{background:#2f5d8a}'
+         '.b.critical{background:#b01030}.b.high{background:#c25a00}.b.medium{background:#2f5d8a}'
          '.al{border:1px solid #d3dce6;border-left:6px solid #2f5d8a;border-radius:8px;padding:10px 14px;margin:12px 0}'
          '.al.critical{border-left-color:#b01030}.al.high{border-left-color:#c25a00}'
          'pre{background:#f0f3f7;padding:8px;overflow-x:auto;font-size:.8rem;white-space:pre-wrap;word-break:break-all}'
