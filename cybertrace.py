@@ -229,7 +229,7 @@ def run(d, out):
         raise SystemExit(f'No recognisable events found in {d}. Put *.log files there (or run: demo).')
     incs = incidents(detect(ev))
     out = Path(out)
-    out.mkdir(exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     (out / 'report.html').write_text(render(incs, len(ev), nf), encoding='utf-8')
     (out / 'alerts.json').write_text(json.dumps(
         [dict(ip=i['ip'], severity=i['sev'], chain=chain(i), alerts=[dict(
@@ -248,7 +248,7 @@ def run(d, out):
 # ---------- Demo data ----------
 def demo(d):
     d = Path(d)
-    d.mkdir(exist_ok=True)
+    d.mkdir(parents=True, exist_ok=True)
     t0 = datetime.now().replace(microsecond=0) - timedelta(hours=1)
     iso = lambda s: (t0 + timedelta(seconds=s)).strftime('%Y-%m-%dT%H:%M:%S+06:00')
     web = lambda s: (t0 + timedelta(seconds=s)).strftime('%d/%b/%Y:%H:%M:%S +0600')

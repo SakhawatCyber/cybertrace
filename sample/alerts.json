@@ -1,0 +1,123 @@
+[
+  {
+    "ip": "203.0.113.50",
+    "severity": "critical",
+    "chain": "Port scan -> Web attack signatures -> SSH brute force -> Successful login after brute force -> Privileged commands after suspected compromise",
+    "alerts": [
+      {
+        "rule": "R4",
+        "title": "Port scan",
+        "severity": "high",
+        "mitre": "T1046 Network Service Discovery",
+        "start": "2026-11-29 07:17:29",
+        "end": "2026-11-29 07:17:51",
+        "why": "12 different ports were blocked for 203.0.113.50 within 22s (rule: 8+ ports in 60s). Ports: 21, 22, 23, 25, 53, 80, 110, 135, 139, 443, 445, 3306.",
+        "evidence": [
+          "ufw.log:1",
+          "ufw.log:2",
+          "ufw.log:3",
+          "ufw.log:4",
+          "ufw.log:5",
+          "ufw.log:6",
+          "ufw.log:7",
+          "ufw.log:8",
+          "ufw.log:9",
+          "ufw.log:10",
+          "ufw.log:11",
+          "ufw.log:12"
+        ]
+      },
+      {
+        "rule": "R5",
+        "title": "Web attack signatures",
+        "severity": "high",
+        "mitre": "T1190 Exploit Public-Facing Application",
+        "start": "2026-11-29 07:18:30",
+        "end": "2026-11-29 07:18:34",
+        "why": "2 request(s) from 203.0.113.50 contain injection, traversal or sensitive-file patterns.",
+        "evidence": [
+          "access.log:3",
+          "access.log:7"
+        ]
+      },
+      {
+        "rule": "R1",
+        "title": "SSH brute force",
+        "severity": "high",
+        "mitre": "T1110 Brute Force",
+        "start": "2026-11-29 07:22:29",
+        "end": "2026-11-29 07:22:57",
+        "why": "8 failed SSH logins from 203.0.113.50 within 28s (rule: 5+ in 120s). Accounts tried: admin, kali, oracle, root, test.",
+        "evidence": [
+          "auth.log:3",
+          "auth.log:4",
+          "auth.log:5",
+          "auth.log:6",
+          "auth.log:7",
+          "auth.log:8",
+          "auth.log:9",
+          "auth.log:10"
+        ]
+      },
+      {
+        "rule": "R2",
+        "title": "Successful login after brute force",
+        "severity": "critical",
+        "mitre": "T1078 Valid Accounts",
+        "start": "2026-11-29 07:23:14",
+        "end": "2026-11-29 07:23:14",
+        "why": "kali logged in from 203.0.113.50 17s after the brute-force burst ended. A success right after many failures usually means the password was guessed.",
+        "evidence": [
+          "auth.log:8",
+          "auth.log:9",
+          "auth.log:10",
+          "auth.log:11"
+        ]
+      },
+      {
+        "rule": "R3",
+        "title": "Privileged commands after suspected compromise",
+        "severity": "critical",
+        "mitre": "T1548.003 Sudo and Sudo Caching",
+        "start": "2026-11-29 07:24:09",
+        "end": "2026-11-29 07:24:29",
+        "why": "kali ran 2 sudo command(s) within 75s of that login.",
+        "evidence": [
+          "auth.log:11",
+          "auth.log:12",
+          "auth.log:13"
+        ]
+      }
+    ]
+  },
+  {
+    "ip": "198.51.100.7",
+    "severity": "medium",
+    "chain": "Web scanning",
+    "alerts": [
+      {
+        "rule": "R6",
+        "title": "Web scanning",
+        "severity": "medium",
+        "mitre": "T1595 Active Scanning",
+        "start": "2026-11-29 07:19:09",
+        "end": "2026-11-29 07:19:20",
+        "why": "12 requests from 198.51.100.7 returned 403/404 within 11s (rule: 10+ in 60s), which is typical of directory brute-forcing.",
+        "evidence": [
+          "access.log:8",
+          "access.log:9",
+          "access.log:10",
+          "access.log:11",
+          "access.log:12",
+          "access.log:13",
+          "access.log:14",
+          "access.log:15",
+          "access.log:16",
+          "access.log:17",
+          "access.log:18",
+          "access.log:19"
+        ]
+      }
+    ]
+  }
+]
