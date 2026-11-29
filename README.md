@@ -28,7 +28,7 @@ The `sample/` folder holds the logs and the report produced by the demo run:
 - `sample/lab_logs/` : synthetic auth, firewall and web logs (one attacker kill chain, one scanner, one legitimate user)
 - `sample/report.html` : investigation report (download and open in a browser)
 - `sample/alerts.json` : machine-readable alerts
-
+![Real lab run on Metasploitable2: full attack chain](sample/real-lab-report.png)
 Terminal output for the demo:
 
     Incident 1  203.0.113.50  [CRITICAL]
